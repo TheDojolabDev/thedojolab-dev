@@ -43,7 +43,7 @@
 					</h2>
 					<ul class="mt-6 space-y-3">
 						{#each column.links as link (link.label)}
-							<li><a href={link.href} class="hover:underline">{link.label}</a></li>
+							<li><a href={link.href} class="underline-offset-8 hover:underline">{link.label}</a></li>
 						{/each}
 					</ul>
 				</div>
