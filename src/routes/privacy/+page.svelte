@@ -1,29 +1,40 @@
 <script lang="ts">
-	import { contact } from '#lib/content.ts';
+	import Seo from '#lib/components/Seo.svelte';
+	import { company, contact } from '#lib/content.ts';
 
-	// Draft: complete every [bracketed] item and have it checked before going live
+	// Have this checked before going live, and add any new provider (hosting, forms, booking)
 	const sections = [
 		{
 			title: 'Who is responsible',
-			text: '[Legal company name, registered address and company number]'
+			text: `${company.legalName}, ${company.street}, ${company.city}, ${company.country}. VAT ${company.vat}.`
 		},
 		{
 			title: 'What we collect and why',
-			text: 'Your name, email address, company and message, used to answer your enquiry.'
+			text: 'Your name, email address, company and anything you send us, such as a message or an RFP. We use it to answer you, plan a call and prepare a proposal.'
 		},
-		{ title: 'Legal basis', text: '[Legal basis, for example legitimate interest]' },
-		{ title: 'Who receives it', text: '[Email provider, form service and hosting provider]' },
-		{ title: 'How long we keep it', text: '[Retention period]' },
+		{
+			title: 'Legal basis',
+			text: 'Our legitimate interest in answering business enquiries and, when you ask for a proposal, taking steps at your request before a contract.'
+		},
+		{
+			title: 'Who receives it',
+			text: 'Our email, calendar and hosting providers, who process it for us. We use Google for email and calendar. Google may process data outside the European Economic Area, using safeguards such as the EU-US Data Privacy Framework and standard contractual clauses.'
+		},
+		{
+			title: 'How long we keep it',
+			text: 'Up to 12 months after our last contact. If you become a client, our contract and legal record-keeping duties apply.'
+		},
 		{
 			title: 'Your rights',
-			text: 'You can ask to see, correct or delete your data, or object to its use. You can also complain to the Belgian Data Protection Authority.'
+			text: 'You can ask to see, correct or delete your data, restrict its use or object to it. You can also complain to the Belgian Data Protection Authority.'
 		}
 	];
 </script>
 
-<svelte:head>
-	<title>Privacy notice | The Dojolab</title>
-</svelte:head>
+<Seo
+	title="Privacy notice | The Dojolab"
+	description="How The Dojolab BV handles the personal data you send us."
+/>
 
 <main id="main" tabindex="-1">
 	<div class="wrap py-20 md:py-28">

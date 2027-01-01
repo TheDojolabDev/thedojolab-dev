@@ -66,6 +66,27 @@ test('section links land with the label clear of the sticky header', async ({ pa
 	}
 });
 
+test('header contact link opens the page with the form', async ({ page }) => {
+	await page.goto('/', { waitUntil: 'networkidle' });
+	await page.getByRole('banner').getByRole('link', { name: 'Contact' }).click();
+
+	await expect(page).toHaveURL('/contact');
+	await expect(page.getByRole('textbox', { name: 'Message' })).toBeVisible();
+});
+
+test('every page has its own link preview text', async ({ page }) => {
+	const titles = new Set<string>();
+
+	for (const path of ['/', '/how-we-work', '/contact', '/privacy']) {
+		await page.goto(path);
+		await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+		await expect(page.locator('meta[property="og:description"]')).toHaveCount(1);
+		titles.add((await page.locator('meta[property="og:title"]').getAttribute('content'))!);
+	}
+
+	expect(titles.size).toBe(4);
+});
+
 test('does not scroll horizontally on a small phone', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 640 });
 	await page.goto('/');

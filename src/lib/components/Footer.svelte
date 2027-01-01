@@ -1,6 +1,6 @@
 <script lang="ts">
 	/* eslint-disable svelte/no-navigation-without-resolve -- root paths (no base path) and mailto links */
-	import { contact, engagements, navigation } from '#lib/content.ts';
+	import { company, contact, engagements, navigation } from '#lib/content.ts';
 
 	const columns = [
 		{ title: 'Explore', links: navigation },
@@ -36,9 +36,18 @@
 			{/each}
 		</div>
 
-		<div class="mt-16 flex flex-wrap justify-between gap-3 border-t border-ink pt-6">
-			<p>Headquarters in Belgium</p>
-			<p>© {new Date().getFullYear()} The Dojolab</p>
+		<div class="mt-16 flex flex-wrap justify-between gap-6 border-t border-ink pt-6">
+			<address class="not-italic">
+				{company.legalName}<br />
+				{company.street}, {company.city}, {company.country}<br />
+				<a href="mailto:{contact.email}" class="underline underline-offset-4">{contact.email}</a>
+			</address>
+			<div class="sm:text-right">
+				<p>VAT {company.vat}</p>
+				<p>{company.register}</p>
+				<p>Peppol ID {company.peppol}</p>
+				<p>© {new Date().getFullYear()} {company.legalName}</p>
+			</div>
 		</div>
 	</div>
 </footer>

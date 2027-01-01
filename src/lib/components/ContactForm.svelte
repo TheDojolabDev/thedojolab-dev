@@ -15,8 +15,7 @@
 		}
 	] as const;
 
-	const inputClass =
-		'border-acid bg-ink focus-visible:outline-acid mt-2 block w-full border px-4 py-3';
+	const inputClass = 'border-ink mt-2 block w-full border bg-white px-4 py-3';
 
 	let status = $state('');
 	let sending = $state(false);
@@ -80,7 +79,7 @@
 	<button
 		type="submit"
 		disabled={sending}
-		class="pill cursor-pointer !border-acid bg-acid text-ink hover:bg-ink hover:text-acid focus-visible:outline-acid disabled:opacity-60"
+		class="pill pill-solid cursor-pointer disabled:opacity-60"
 	>
 		{sending ? 'Sending…' : 'Send message'}
 	</button>

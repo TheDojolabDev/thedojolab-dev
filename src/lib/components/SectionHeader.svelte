@@ -1,5 +1,5 @@
 <script lang="ts">
-	/* eslint-disable svelte/no-navigation-without-resolve -- only mailto links */
+	/* eslint-disable svelte/no-navigation-without-resolve -- only mailto and root-path links */
 	import type { Snippet } from 'svelte';
 
 	interface Props {
