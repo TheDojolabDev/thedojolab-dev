@@ -74,6 +74,19 @@ test('header contact link opens the page with the form', async ({ page }) => {
 	await expect(page.getByRole('textbox', { name: 'Message' })).toBeVisible();
 });
 
+test('the header marks where you are', async ({ page }) => {
+	await page.goto('/how-we-work', { waitUntil: 'networkidle' });
+	const header = page.getByRole('banner');
+	const current = header.locator('[aria-current]');
+	await expect(current).toHaveText('How we work');
+
+	await header.getByRole('link', { name: 'Engagements' }).click();
+	await expect(current).toHaveText('Engagements');
+
+	await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+	await expect(current).toHaveCount(0);
+});
+
 test('every page has its own link preview text', async ({ page }) => {
 	const titles = new Set<string>();
 

@@ -1,10 +1,33 @@
 <script lang="ts">
 	/* eslint-disable svelte/no-navigation-without-resolve -- root paths (no base path) and mailto links */
+	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import Logo from '#lib/components/Logo.svelte';
 	import { contact, navigation } from '#lib/content.ts';
 
 	let menu: HTMLDialogElement;
+	// The home page section being read
+	let section = $state('');
+
+	function findSection() {
+		// #contact has no link of its own, so nothing is highlighted there
+		const ids = [...navigation.map(({ href }) => href.split('#')[1]), 'contact'];
+		section =
+			ids.findLast((id) => {
+				const top = id && document.getElementById(id)?.getBoundingClientRect().top;
+				return typeof top === 'number' && top < window.innerHeight / 3;
+			}) ?? '';
+	}
+
+	function current(href: string) {
+		if (href === page.url.pathname) return 'page';
+		if (page.url.pathname === '/' && href === `/#${section}`) return 'location';
+	}
+
+	afterNavigate(findSection);
 </script>
+
+<svelte:window onscroll={findSection} onresize={findSection} />
 
 <header class="sticky top-0 z-20 bg-brand text-white">
 	<div class="wrap flex items-center gap-8 py-5 md:py-8 xl:gap-12">
@@ -18,7 +41,8 @@
 					<li class={{ 'ml-auto': index === navigation.length - 3 }}>
 						<a
 							href={item.href}
-							class="block py-2 label whitespace-nowrap underline-offset-4 hover:underline"
+							class="block py-2 label whitespace-nowrap underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-2"
+							aria-current={current(item.href)}
 						>
 							{item.label}
 						</a>
@@ -55,7 +79,8 @@
 					<li class="border-b border-ink">
 						<a
 							href={item.href}
-							class="block py-4 text-2xl font-medium tracking-[-0.0625em] hover:bg-ink hover:text-white md:text-[2rem]"
+							class="block py-4 text-2xl font-medium tracking-[-0.0625em] underline-offset-8 hover:bg-ink hover:text-white aria-[current]:underline aria-[current]:decoration-2 md:text-[2rem]"
+							aria-current={current(item.href)}
 							onclick={() => menu.close()}
 						>
 							{item.label}

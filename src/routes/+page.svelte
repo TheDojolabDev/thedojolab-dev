@@ -43,9 +43,8 @@
 		<SectionHeader
 			label="Introduction"
 			title="Keeping up with frontend is a serious task"
-			secondary={{ href: '/cases', action: 'See all cases' }}
-			href={contact.booking}
-			action="Book a 30-min call"
+			href="/cases"
+			action="See all cases"
 		>
 			<p>Frontend technology changes quickly.</p>
 			<p>
@@ -120,7 +119,7 @@
 				<article
 					id={engagement.id}
 					class={[
-						'grid scroll-mt-8 border border-ink lg:grid-cols-2',
+						'grid scroll-mt-8 overflow-hidden rounded-sm border border-ink lg:grid-cols-2',
 						engagement.featured &&
 							'border-2 bg-brand text-white shadow-[8px_8px_0_var(--color-ink)]'
 					]}
@@ -232,21 +231,11 @@
 					ask. References are available on request.
 				</p>
 				<div class="mt-12 flex flex-col gap-4 sm:flex-row">
-					<a
-						href={contact.booking}
-						class="pill pill-outline !border-white focus-visible:outline-white"
-					>
-						Book a 30-min call
-					</a>
-					<a
-						href={contact.rfp}
-						class="pill !border-white hover:bg-white hover:text-ink focus-visible:outline-white"
-					>
-						Submit your RFP
-					</a>
+					<a href={contact.booking} class="pill pill-light"> Book a 30-min call </a>
+					<a href={contact.rfp} class="pill pill-ghost"> Submit your RFP </a>
 					<a
 						href="/contact"
-						class="pill !border-white hover:bg-white hover:text-ink focus-visible:outline-white"
+						class="self-center px-4 py-3 label underline underline-offset-8 hover:decoration-2 focus-visible:outline-white"
 					>
 						Send a message
 					</a>

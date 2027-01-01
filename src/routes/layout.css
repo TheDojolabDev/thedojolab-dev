@@ -4,6 +4,7 @@
 	--font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 	--color-brand: #006ed0;
+	--color-brand-dark: #004a8f;
 	--color-ink: #202020;
 	--color-paper: #f5f5f5;
 	--color-sky: #aee3fd;
@@ -48,15 +49,33 @@
 	}
 
 	.pill {
-		@apply inline-flex min-h-12 items-center justify-center rounded-full border border-ink px-8 py-3 text-center label transition-colors md:min-h-14;
+		@apply inline-flex min-h-12 items-center justify-center rounded-full border border-ink px-8 py-3 text-center label transition-all duration-150 hover:shadow-[4px_4px_0_var(--color-ink)] active:shadow-none motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-0 md:min-h-14;
 	}
 
 	.pill-solid {
-		@apply bg-ink text-white hover:bg-brand hover:text-white;
+		@apply bg-ink text-white hover:bg-brand-dark;
 	}
 
 	.pill-outline {
-		@apply bg-white text-ink hover:bg-ink hover:text-white;
+		@apply bg-white text-ink hover:bg-sky;
+	}
+
+	/* On dark sections: one filled button, the rest outlined or plain links */
+	.pill-light {
+		@apply border-white bg-white text-ink hover:border-ink hover:bg-sky focus-visible:outline-white;
+	}
+
+	.pill-ghost {
+		@apply border-white text-white hover:border-ink hover:bg-sky hover:text-ink focus-visible:outline-white;
+	}
+
+	/* The ink shadow disappears on dark sections */
+	.bg-ink .pill:hover {
+		box-shadow: 4px 4px 0 #fff;
+	}
+
+	.bg-ink .pill:active {
+		box-shadow: none;
 	}
 
 	.heading {
@@ -86,7 +105,7 @@
 
 	/* 1px gap over an ink background draws the grid lines */
 	.grid-lines {
-		@apply grid gap-px border border-ink bg-ink;
+		@apply grid gap-px overflow-hidden rounded-sm border border-ink bg-ink;
 	}
 }
 

@@ -22,7 +22,7 @@
 <section class="bg-brand text-white">
 	<div class="wrap pt-8 pb-16 md:pt-16 md:pb-24">
 		<h1 class="max-w-3xl text-[2.5rem] leading-[1.15]">
-			We don't make websites. We modernize enterprise frontends.
+			We don't make websites. <span class="block">We modernize enterprise frontends.</span>
 		</h1>
 		<p class="mt-8 max-w-3xl text-lg font-medium md:text-xl">
 			Is your frontend slowing you down? We fix it, focusing on quality, fast delivery, UX,

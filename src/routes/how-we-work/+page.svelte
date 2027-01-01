@@ -55,7 +55,7 @@
 								{/each}
 							</ul>
 						</div>
-						<dl class="space-y-4 self-start border border-ink p-6">
+						<dl class="space-y-4 self-start rounded-sm border border-ink p-6">
 							<div>
 								<dt class="label">What you get</dt>
 								<dd class="mt-1">{phase.get}</dd>
@@ -76,7 +76,7 @@
 				{#each faqs as faq (faq.question)}
 					<details class="group bg-paper">
 						<summary
-							class="flex cursor-pointer list-none items-center justify-between gap-6 px-8 py-6 [&::-webkit-details-marker]:hidden"
+							class="flex cursor-pointer list-none items-center justify-between gap-6 px-8 py-6 focus-visible:-outline-offset-4 [&::-webkit-details-marker]:hidden"
 						>
 							<h3 class="text-xl leading-tight md:text-2xl">{faq.question}</h3>
 							<span class="font-mono text-2xl group-open:rotate-45" aria-hidden="true">+</span>
@@ -92,18 +92,8 @@
 		<div class="wrap py-20 md:py-28">
 			<h2 class="max-w-3xl text-[2.5rem] leading-[1.15]">Would you like to work with us?</h2>
 			<div class="mt-12 flex flex-col gap-4 sm:flex-row">
-				<a
-					href={contact.booking}
-					class="pill pill-outline !border-white focus-visible:outline-white"
-				>
-					Book a 30-min call
-				</a>
-				<a
-					href="/contact"
-					class="pill !border-white hover:bg-white hover:text-ink focus-visible:outline-white"
-				>
-					Send a message
-				</a>
+				<a href={contact.booking} class="pill pill-light"> Book a 30-min call </a>
+				<a href="/contact" class="pill pill-ghost"> Send a message </a>
 			</div>
 		</div>
 	</section>
