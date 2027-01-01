@@ -1,22 +1,36 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { localize, messages, toLocale } from '#lib/i18n/index.ts';
 	/* eslint-disable svelte/no-navigation-without-resolve -- root paths (no base path) and mailto links */
-	import { company, contact, engagements, navigation } from '#lib/content.ts';
+	import { company, contact, engagements, mailtoSubject, navigation } from '#lib/content.ts';
 
-	const columns = [
-		{ title: 'Explore', links: navigation },
+	const locale = $derived(toLocale(page.params.lang));
+	const t = $derived(messages[locale]);
+
+	const columns = $derived([
 		{
-			title: 'Engagements',
-			links: engagements.map(({ id, name }) => ({ label: name, href: `/#${id}` }))
+			title: t.footer.explore,
+			links: navigation.map(({ key, path }) => ({
+				label: t.nav[key],
+				href: localize(path, locale)
+			}))
 		},
 		{
-			title: 'Get in touch',
+			title: t.footer.engagements,
+			links: engagements.map(({ id, name }) => ({
+				label: name,
+				href: localize(`/#${id}`, locale)
+			}))
+		},
+		{
+			title: t.footer.getInTouch,
 			links: [
-				{ label: 'Book a 30-min call', href: contact.booking },
-				{ label: 'Submit your RFP', href: contact.rfp },
-				{ label: 'Privacy notice', href: '/privacy' }
+				{ label: t.book, href: mailtoSubject(t.bookingSubject) },
+				{ label: t.rfp, href: mailtoSubject(t.rfpSubject) },
+				{ label: t.footer.privacy, href: localize('/privacy', locale) }
 			]
 		}
-	];
+	]);
 </script>
 
 <footer class="bg-brand text-white">
@@ -39,11 +53,11 @@
 		<div class="mt-16 flex flex-wrap justify-between gap-6 border-t border-white/60 pt-6">
 			<address class="not-italic">
 				{company.legalName}<br />
-				{company.street}, {company.city}, {company.country}<br />
+				{company.street}, {company.city}, {t.country}<br />
 				<a href="mailto:{contact.email}" class="underline underline-offset-4">{contact.email}</a>
 			</address>
 			<div class="sm:text-right">
-				<p>VAT {company.vat}</p>
+				<p>{t.footer.vat} {company.vat}</p>
 				<p>{company.register}</p>
 				<p>Peppol ID {company.peppol}</p>
 				<p>© {new Date().getFullYear()} {company.legalName}</p>

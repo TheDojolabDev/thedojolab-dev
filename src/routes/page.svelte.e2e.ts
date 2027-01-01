@@ -34,8 +34,8 @@ test.describe('on a phone', () => {
 });
 
 test('header links replace the menu button on wide screens', async ({ page }) => {
-	// 1024px is the narrowest width that shows the links
-	await page.setViewportSize({ width: 1024, height: 768 });
+	// 1280px is the narrowest width that shows the links
+	await page.setViewportSize({ width: 1280, height: 768 });
 	await page.goto('/', { waitUntil: 'networkidle' });
 	await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
 
@@ -47,6 +47,7 @@ test('header links replace the menu button on wide screens', async ({ page }) =>
 });
 
 test('section links land with the label clear of the sticky header', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 720 });
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/', { waitUntil: 'networkidle' });
 	const header = page.getByRole('banner');
@@ -77,7 +78,8 @@ test('header contact link opens the page with the form', async ({ page }) => {
 test('the header marks where you are', async ({ page }) => {
 	await page.goto('/how-we-work', { waitUntil: 'networkidle' });
 	const header = page.getByRole('banner');
-	const current = header.locator('[aria-current]');
+	// The language switcher marks the language too, so look in the menu only
+	const current = header.getByRole('navigation').locator('[aria-current]');
 	await expect(current).toHaveText('How we work');
 
 	await header.getByRole('link', { name: 'Engagements' }).click();
@@ -108,4 +110,32 @@ test('does not scroll horizontally on a small phone', async ({ page }) => {
 		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
 	);
 	expect(overflow).toBe(0);
+});
+
+test('switching language keeps you on the same page', async ({ page }) => {
+	await page.goto('/how-we-work', { waitUntil: 'networkidle' });
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+	await page.getByRole('banner').getByRole('link', { name: 'Nederlands' }).click();
+	await expect(page).toHaveURL('/nl/how-we-work');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Werkwijze');
+	await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+
+	await page.getByRole('banner').getByRole('link', { name: 'Français' }).click();
+	await expect(page).toHaveURL('/fr/how-we-work');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Méthode');
+});
+
+test('translated pages fit a small phone', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 640 });
+
+	for (const prefix of ['/nl', '/fr']) {
+		for (const path of ['', '/cases', '/how-we-work', '/contact', '/privacy']) {
+			await page.goto(prefix + path);
+			const overflow = await page.evaluate(
+				() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+			);
+			expect(overflow, prefix + path).toBe(0);
+		}
+	}
 });

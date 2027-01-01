@@ -1,23 +1,29 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { localize, messages, toLocale } from '#lib/i18n/index.ts';
 	/* eslint-disable svelte/no-navigation-without-resolve -- plain root path; no base path configured */
 	import { contact } from '#lib/content.ts';
 	import { enquiryMailto, type Enquiry } from '#lib/mailto.ts';
 
-	const fields = [
-		{ name: 'name', label: 'Name', type: 'text', autocomplete: 'name', required: true },
-		{ name: 'email', label: 'Email', type: 'email', autocomplete: 'email', required: true },
+	const locale = $derived(toLocale(page.params.lang));
+	const t = $derived(messages[locale]);
+
+	const fields = $derived([
+		{ name: 'name', label: t.form.name, type: 'text', autocomplete: 'name', required: true },
+		{ name: 'email', label: t.form.email, type: 'email', autocomplete: 'email', required: true },
 		{
 			name: 'company',
-			label: 'Company (optional)',
+			label: t.form.company,
 			type: 'text',
 			autocomplete: 'organization',
 			required: false
 		}
-	] as const;
+	] as const);
 
 	const inputClass = 'border-ink mt-2 block w-full border bg-white px-4 py-3';
 
-	let status = $state('');
+	// Kept as a key, so the text follows the language
+	let status = $state<'' | 'opened' | 'sent' | 'failed'>('');
 	let sending = $state(false);
 
 	async function send(event: SubmitEvent) {
@@ -27,8 +33,8 @@
 
 		if (!contact.formEndpoint) {
 			const enquiry = Object.fromEntries(data) as unknown as Enquiry;
-			window.location.href = enquiryMailto(contact.email, enquiry);
-			status = 'Your email app should open with your message. Press send there.';
+			window.location.href = enquiryMailto(contact.email, enquiry, t.form.subject);
+			status = 'opened';
 			return;
 		}
 
@@ -42,9 +48,9 @@
 			});
 			if (!response.ok) throw new Error(`Form service returned ${response.status}`);
 			form.reset();
-			status = 'Thanks, your message is on its way.';
+			status = 'sent';
 		} catch {
-			status = `That didn't send. Email us at ${contact.email} instead.`;
+			status = 'failed';
 		} finally {
 			sending = false;
 		}
@@ -65,7 +71,7 @@
 		</label>
 	{/each}
 	<label class="block label">
-		Message
+		{t.form.message}
 		<textarea
 			name="message"
 			rows="5"
@@ -73,15 +79,20 @@
 			class={[inputClass, 'font-sans text-base normal-case']}></textarea>
 	</label>
 	<p class="text-sm">
-		We use your details to answer your message.
-		<a href="/privacy" class="underline underline-offset-4">Privacy notice</a>
+		{t.form.consent}
+		<a href={localize('/privacy', locale)} class="underline underline-offset-4">
+			{t.footer.privacy}
+		</a>
 	</p>
 	<button
 		type="submit"
 		disabled={sending}
 		class="pill pill-solid cursor-pointer disabled:opacity-60"
 	>
-		{sending ? 'Sending…' : 'Send message'}
+		{sending ? t.form.sending : t.form.send}
 	</button>
-	<p role="status">{status}</p>
+	<p role="status">
+		{status && t.form[status]}
+		{status === 'failed' ? contact.email : ''}
+	</p>
 </form>

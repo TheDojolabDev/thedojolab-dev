@@ -10,10 +10,17 @@ Lists, engagements, company details, contact links and the founder photo path li
 [`src/routes/privacy/+page.svelte`](./src/routes/privacy/+page.svelte) checked, adding any new
 provider to it. Longer prose lives in
 [`src/routes/+page.svelte`](./src/routes/+page.svelte) and
-[`src/lib/components/Hero.svelte`](./src/lib/components/Hero.svelte). The How we work and contact
-pages are in [`src/routes/how-we-work/+page.svelte`](./src/routes/how-we-work/+page.svelte) and
-[`src/routes/contact/+page.svelte`](./src/routes/contact/+page.svelte). The workflow steps, cases and FAQ
-answers are in `content.ts`. `siteUrl` there is the live address used for link previews (image: `static/og.png`).
+[`src/lib/components/Hero.svelte`](./src/lib/components/Hero.svelte). The How we work, Cases and contact pages
+are in [`src/routes/how-we-work/+page.svelte`](./src/routes/how-we-work/+page.svelte),
+[`src/routes/cases/+page.svelte`](./src/routes/cases/+page.svelte) and
+[`src/routes/contact/+page.svelte`](./src/routes/contact/+page.svelte). The workflow steps, cases and
+FAQ answers are in `content.ts`. `siteUrl` there is the live address used for link previews (image: `static/og.png`).
+
+## Languages
+
+English is the main language, at `/`. Dutch is under `/nl` and French under `/fr`. All texts are in
+[`src/lib/i18n`](./src/lib/i18n): change a text in all three files. `en.ts` decides which texts
+exist, and the type check and unit tests fail when a translation misses one.
 
 ## Developing
 
@@ -29,4 +36,5 @@ pnpm build
 pnpm preview
 ```
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The site is set up to deploy on Vercel with
+[`@sveltejs/adapter-vercel`](https://svelte.dev/docs/kit/adapter-vercel).
