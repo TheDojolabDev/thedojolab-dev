@@ -11,8 +11,7 @@
 		maintenance,
 		pillars,
 		sectors,
-		topics,
-		workflow
+		topics
 	} from '#lib/content.ts';
 </script>
 
@@ -103,24 +102,6 @@
 	</section>
 
 	<Ticker />
-
-	<section class="wrap pt-20 md:pt-28">
-		<SectionHeader
-			label="How we work"
-			title="No black box"
-			href="/how-we-work"
-			action="See the full workflow"
-		/>
-		<ol class="grid-lines md:grid-cols-3">
-			{#each workflow as phase, index (phase.title)}
-				<li class="bg-paper p-8">
-					<span class="label" aria-hidden="true">■ 0{index + 1}</span>
-					<h3 class="mt-4 text-2xl">{phase.title}</h3>
-					<p class="mt-3">{phase.steps.map((step) => step.name).join(' · ')}</p>
-				</li>
-			{/each}
-		</ol>
-	</section>
 
 	<!-- Negative margin cancels most of the top padding, so it lands like the other sections -->
 	<section id="engagements" class="wrap -scroll-mt-12 py-20 md:-scroll-mt-20 md:py-28">

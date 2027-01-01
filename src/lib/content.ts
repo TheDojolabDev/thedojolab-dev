@@ -242,7 +242,7 @@ export const workflow = [
 			{
 				name: 'Take stock',
 				icon: ClipboardList,
-				text: "We map what you've got and use the 6R method to decide what stays, what gets rebuilt and what hits the bin. We also measure speed, accessibility and usage, so we can prove it got better."
+				text: "We map what you've got and decide what stays, what gets rebuilt and what hits the bin. We also measure speed, accessibility and usage, so we can prove it got better."
 			},
 			{
 				name: 'Level up the UX',

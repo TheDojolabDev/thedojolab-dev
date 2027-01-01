@@ -14,8 +14,8 @@
 		<nav aria-label="Main" class="hidden flex-1 lg:block">
 			<ul class="flex items-center gap-6 xl:gap-11">
 				{#each navigation as item, index (item.href)}
-					<!-- The last item (Contact) sits on the far right -->
-					<li class={{ 'ml-auto': index === navigation.length - 1 }}>
+					<!-- The separate pages (the last two items) sit on the far right -->
+					<li class={{ 'ml-auto': index === navigation.length - 2 }}>
 						<a
 							href={item.href}
 							class="block py-2 label whitespace-nowrap underline-offset-4 hover:underline"
