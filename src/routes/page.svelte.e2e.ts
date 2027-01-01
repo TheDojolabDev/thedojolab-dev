@@ -1,0 +1,77 @@
+import { expect, test } from '@playwright/test';
+
+test('has expected h1', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('h1')).toBeVisible();
+});
+
+test.describe('on a phone', () => {
+	test.use({ viewport: { width: 390, height: 844 } });
+
+	test('menu navigates to a section and closes', async ({ page }) => {
+		await page.goto('/', { waitUntil: 'networkidle' });
+		await page.getByRole('button', { name: 'Menu' }).click();
+
+		const menu = page.getByRole('dialog', { name: 'Menu' });
+		await menu.getByRole('link', { name: 'Engagements' }).click();
+
+		await expect(menu).toBeHidden();
+		await expect(page.getByRole('heading', { name: 'Our engagements' })).toBeInViewport();
+	});
+
+	test('menu leads to How we work and back to a section', async ({ page }) => {
+		await page.goto('/', { waitUntil: 'networkidle' });
+		const menu = page.getByRole('dialog', { name: 'Menu' });
+
+		await page.getByRole('button', { name: 'Menu' }).click();
+		await menu.getByRole('link', { name: 'How we work' }).click();
+		await expect(page.getByRole('heading', { level: 1, name: 'How we work' })).toBeVisible();
+
+		await page.getByRole('button', { name: 'Menu' }).click();
+		await menu.getByRole('link', { name: 'Engagements' }).click();
+		await expect(page.getByRole('heading', { name: 'Our engagements' })).toBeInViewport();
+	});
+});
+
+test('header links replace the menu button on wide screens', async ({ page }) => {
+	// 1024px is the narrowest width that shows the links
+	await page.setViewportSize({ width: 1024, height: 768 });
+	await page.goto('/', { waitUntil: 'networkidle' });
+	await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
+
+	const contact = page.getByRole('banner').getByRole('link', { name: 'Contact' });
+	await expect(contact).toBeInViewport({ ratio: 1 });
+
+	await page.getByRole('banner').getByRole('link', { name: 'How we work' }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'How we work' })).toBeVisible();
+});
+
+test('section links land with the label clear of the sticky header', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/', { waitUntil: 'networkidle' });
+	const header = page.getByRole('banner');
+
+	for (const [link, label] of [
+		['Software factory', '/ Software factory'],
+		['Engagements', '/ Engagements']
+	]) {
+		await header.getByRole('link', { name: link }).click();
+		await expect
+			.poll(async () => {
+				const top = (await page.locator('main').getByText(label).boundingBox())!.y;
+				const bottom = (await header.boundingBox())!.height;
+				return Math.round(top - bottom);
+			})
+			.toBe(32);
+	}
+});
+
+test('does not scroll horizontally on a small phone', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 640 });
+	await page.goto('/');
+
+	const overflow = await page.evaluate(
+		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+	);
+	expect(overflow).toBe(0);
+});

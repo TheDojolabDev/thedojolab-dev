@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--color-acid: #f0fb29;
+	--color-ink: #202020;
+	--color-paper: #f5f5f5;
+	--color-sky: #aee3fd;
+}
+
+@utility label {
+	@apply font-mono text-sm font-medium tracking-[0.5px] uppercase;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		/* Header height: logo plus vertical padding */
+		scroll-padding-top: 5.25rem;
+	}
+
+	@media (width >= 48rem) {
+		html {
+			scroll-padding-top: 6.75rem;
+		}
+	}
+
+	body {
+		@apply bg-paper font-sans text-ink antialiased;
+	}
+
+	h1,
+	h2,
+	h3 {
+		@apply font-medium tracking-[-0.0625em] text-balance;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-ink);
+		outline-offset: 3px;
+	}
+}
+
+@layer components {
+	.wrap {
+		@apply mx-auto w-full max-w-[90rem] px-5 md:px-12 lg:px-20;
+	}
+
+	.pill {
+		@apply inline-flex min-h-16 items-center justify-center rounded-full border border-ink px-10 py-4 text-center label transition-colors md:min-h-24;
+	}
+
+	.pill-solid {
+		@apply bg-ink text-acid hover:bg-acid hover:text-ink;
+	}
+
+	.pill-outline {
+		@apply bg-acid text-ink hover:bg-ink hover:text-acid;
+	}
+
+	.heading {
+		@apply text-[2rem] leading-[1.125];
+	}
+
+	/* Dots only in the 24px frame, so they never run behind text */
+	.dots {
+		position: relative;
+	}
+
+	.dots::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		padding: 24px;
+		pointer-events: none;
+		background: radial-gradient(
+				color-mix(in srgb, var(--color-ink) 35%, transparent) 1px,
+				transparent 1px
+			)
+			0 0 / 24px 24px round;
+		mask:
+			linear-gradient(#000 0 0) content-box exclude,
+			linear-gradient(#000 0 0);
+	}
+
+	/* 1px gap over an ink background draws the grid lines */
+	.grid-lines {
+		@apply grid gap-px border border-ink bg-ink;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

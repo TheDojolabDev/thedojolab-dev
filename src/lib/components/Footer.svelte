@@ -1,0 +1,44 @@
+<script lang="ts">
+	/* eslint-disable svelte/no-navigation-without-resolve -- root paths (no base path) and mailto links */
+	import { contact, engagements, navigation } from '#lib/content.ts';
+
+	const columns = [
+		{ title: 'Explore', links: navigation },
+		{
+			title: 'Engagements',
+			links: engagements.map(({ id, name }) => ({ label: name, href: `/#${id}` }))
+		},
+		{
+			title: 'Get in touch',
+			links: [
+				{ label: 'Book a 30-min call', href: contact.booking },
+				{ label: 'Submit your RFP', href: contact.rfp },
+				{ label: 'Privacy notice', href: '/privacy' }
+			]
+		}
+	];
+</script>
+
+<footer class="bg-acid">
+	<div class="wrap pt-20 pb-10">
+		<div class="grid gap-12 md:grid-cols-3">
+			{#each columns as column (column.title)}
+				<div class="label">
+					<h2 class="border-b border-ink pb-5 label">
+						/ {column.title}
+					</h2>
+					<ul class="mt-6 space-y-3">
+						{#each column.links as link (link.label)}
+							<li><a href={link.href} class="hover:underline">{link.label}</a></li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
+		</div>
+
+		<div class="mt-16 flex flex-wrap justify-between gap-3 border-t border-ink pt-6">
+			<p>Headquarters in Belgium</p>
+			<p>© {new Date().getFullYear()} The Dojolab</p>
+		</div>
+	</div>
+</footer>
