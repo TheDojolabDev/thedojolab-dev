@@ -57,7 +57,7 @@ import {
 import playwrightLogo from '#lib/assets/playwright.svg';
 
 // TODO: replace the booking link with a real scheduling page before going live.
-const email = 'thedojolab.dev@gmail.com';
+const email = 'dojolab.dev@gmail.com';
 
 export const company = {
 	name: 'The Dojolab',
