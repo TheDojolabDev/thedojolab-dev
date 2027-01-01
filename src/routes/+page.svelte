@@ -21,7 +21,7 @@
 />
 
 <svelte:head>
-	<meta name="theme-color" content="#f0fb29" />
+	<meta name="theme-color" content="#006ed0" />
 </svelte:head>
 
 <main id="main" tabindex="-1">
@@ -43,26 +43,27 @@
 		<SectionHeader
 			label="Introduction"
 			title="Keeping up with frontend is a serious task"
+			secondary={{ href: '/cases', action: 'See all cases' }}
 			href={contact.booking}
 			action="Book a 30-min call"
 		>
-			<p>Let's face it, frontend is a fast-paced world.</p>
+			<p>Frontend technology changes quickly.</p>
 			<p>
-				Because of AI, the pace for quality and secure applications is accelerating every day. But
-				can your team, agents and developers keep up without risking becoming legacy, burning out or
-				causing AI slop?
+				AI is raising the bar for quality and security, fast. But can your team, agents and
+				developers keep up without risking becoming legacy, burning out or producing low-quality AI
+				code?
 			</p>
 		</SectionHeader>
 
 		<div class="grid-lines lg:grid-cols-3">
 			<div class="dots bg-paper p-8">
-				<h3 class="text-xl">Start at the front door</h3>
+				<h3 class="text-xl">Start with the frontend</h3>
 				<p class="mt-4">
-					Hackers have AI now too, so sitting on old code is risky. Redoing your whole SDLC? Who has
-					the time. Start with the frontend, the front door of your web app.
+					Attackers also use AI, so keeping old code is risky. Changing your whole SDLC takes time.
+					Start with the frontend, the part of your web app that is exposed to users.
 				</p>
 			</div>
-			<div class="dots bg-acid p-8">
+			<div class="dots bg-brand p-8 text-white">
 				<h3 class="text-xl">Direct results, no data migration</h3>
 				<p class="mt-4">
 					Modernizing the frontend can already give you direct results without migrating your data.
@@ -111,7 +112,7 @@
 			href={contact.rfp}
 			action="Submit your RFP"
 		>
-			<p>Expert work, without the overhead.</p>
+			<p>Expert work with little overhead.</p>
 		</SectionHeader>
 
 		<div class="space-y-10">
@@ -120,10 +121,16 @@
 					id={engagement.id}
 					class={[
 						'grid scroll-mt-8 border border-ink lg:grid-cols-2',
-						engagement.featured && 'border-2 bg-acid shadow-[8px_8px_0_var(--color-ink)]'
+						engagement.featured &&
+							'border-2 bg-brand text-white shadow-[8px_8px_0_var(--color-ink)]'
 					]}
 				>
-					<div class="dots border-b border-ink p-8 md:p-10 lg:border-r lg:border-b-0">
+					<div
+						class={[
+							'border-b border-ink p-8 md:p-10 lg:border-r lg:border-b-0',
+							!engagement.featured && 'dots'
+						]}
+					>
 						<p class="flex flex-wrap items-center gap-3 label">
 							<span aria-hidden="true">■ 0{index + 1}</span>
 							<span>{engagement.situation}</span>
@@ -131,10 +138,10 @@
 						{#if engagement.featured || engagement.note}
 							<p class="mt-3 flex flex-wrap gap-3 label">
 								{#if engagement.featured}
-									<span class="rounded-sm bg-ink px-2 py-1 text-acid">Our main offer</span>
+									<span class="rounded-sm bg-ink px-2 py-1 text-white">Our main offer</span>
 								{/if}
 								{#if engagement.note}
-									<span class="rounded-sm border border-ink px-2 py-1">{engagement.note}</span>
+									<span class="rounded-sm border border-current px-2 py-1">{engagement.note}</span>
 								{/if}
 							</p>
 						{/if}
@@ -161,7 +168,7 @@
 		<SectionHeader label="Software factory" title="Looking for a maintenance contract?" />
 		<div class="grid-lines md:grid-cols-2">
 			{#each maintenance as option, index (option.title)}
-				<div class={['dots p-8 md:p-12', index === 0 ? 'bg-acid' : 'bg-paper']}>
+				<div class={['dots p-8 md:p-12', index === 0 ? 'bg-brand text-white' : 'bg-paper']}>
 					<option.icon class="mb-8 size-10" strokeWidth={1.25} />
 					<h3 class="text-2xl">{option.title}</h3>
 					<p class="mt-4 max-w-md text-lg">{option.text}</p>
@@ -172,22 +179,24 @@
 
 	<section id="sectors" class="wrap scroll-mt-8 pb-20 md:pb-28">
 		<SectionHeader label="Sectors" title="Sectors we focus on">
-			<p>Any place where the data is sacred and the bar is high!</p>
+			<p>Organizations where data protection and quality are essential.</p>
 		</SectionHeader>
-		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+		<ul class="flex flex-wrap gap-3">
 			{#each sectors as sector (sector.name)}
-				<li
-					class="flex min-h-48 flex-col justify-between gap-8 border border-ink bg-paper p-6 hover:bg-acid sm:max-lg:last:col-span-2"
-				>
-					<sector.icon class="size-10" strokeWidth={1.25} />
-					<h3 class="text-2xl leading-tight">{sector.name}</h3>
+				<li class="flex items-center gap-3 rounded-full border border-ink px-5 py-3">
+					<sector.icon class="size-5 shrink-0" strokeWidth={1.5} />
+					<h3 class="text-lg">{sector.name}</h3>
 				</li>
 			{/each}
 		</ul>
 	</section>
 
 	<section id="founder" class="wrap scroll-mt-8 pb-20 md:pb-28">
-		<SectionHeader label="Founder" title="About Vuong Ha" />
+		<SectionHeader label="Founder" title="About Vuong Ha">
+			<p class="label">
+				Technical Expert Frontend Technologies / Design Authority / Forward Deployed Engineer
+			</p>
+		</SectionHeader>
 		<div class="grid gap-14 lg:grid-cols-[3fr_2fr]">
 			<div class="space-y-5 text-lg">
 				<p>
@@ -195,52 +204,49 @@
 					hands-on coding skills and more than 15 years of experience.
 				</p>
 				<p>
-					He is currently a frontend Technical Expert and design authority, leading frontend
-					innovation across a large organization. As a forward deployed engineer, he works closely
-					with teams and users and has a deep understanding of all aspects of the SDLC.
+					Today he leads frontend innovation across a large organization, working closely with teams
+					and users, with a deep understanding of all aspects of the SDLC.
 				</p>
 				<p>
 					He specializes in frontend modernization, agentic coding and making codebases AI-ready. He
-					puts AI agents to work to deliver faster, without settling for AI slop. As a public
-					speaker, he talked at Techorama 2025 about frontend accelerators and at Techorama 2026
-					about agent-ready frontends.
+					uses AI agents to deliver faster while keeping quality high. As a public speaker, he
+					talked at Techorama 2025 about frontend accelerators and at Techorama 2026 about
+					agent-ready frontends.
 				</p>
 			</div>
 			<img
 				src={founderPhoto}
 				alt="Vuong Ha speaking on stage at Techorama"
 				loading="lazy"
-				class="aspect-4/5 w-full self-start border border-ink object-cover"
+				class="aspect-2/3 w-full self-start border border-ink object-cover"
 			/>
 		</div>
 	</section>
 
-	<section id="contact" class="dots bg-ink text-acid">
+	<section id="contact" class="dots bg-ink text-white">
 		<div class="wrap py-24 md:py-32">
 			<div class="max-w-4xl bg-ink">
-				<h2 class="max-w-3xl text-[2.5rem] leading-[1.15]">
-					Let's talk. Or just throw your RFP at us.
-				</h2>
+				<h2 class="max-w-3xl text-[2.5rem] leading-[1.15]">Get in touch or send us your RFP.</h2>
 				<p class="mt-8 max-w-2xl text-lg">
-					Home base: Belgium. Playground: all of Europe. Further afield? Just ask. References are
-					available during a call.
+					We are based in Belgium and work across Europe, on-site or remote. Outside Europe? Please
+					ask. References are available on request.
 				</p>
 				<div class="mt-12 flex flex-col gap-4 sm:flex-row">
 					<a
 						href={contact.booking}
-						class="pill pill-outline !border-acid focus-visible:outline-acid"
+						class="pill pill-outline !border-white focus-visible:outline-white"
 					>
 						Book a 30-min call
 					</a>
 					<a
 						href={contact.rfp}
-						class="pill !border-acid hover:bg-acid hover:text-ink focus-visible:outline-acid"
+						class="pill !border-white hover:bg-white hover:text-ink focus-visible:outline-white"
 					>
 						Submit your RFP
 					</a>
 					<a
 						href="/contact"
-						class="pill !border-acid hover:bg-acid hover:text-ink focus-visible:outline-acid"
+						class="pill !border-white hover:bg-white hover:text-ink focus-visible:outline-white"
 					>
 						Send a message
 					</a>

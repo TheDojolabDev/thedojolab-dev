@@ -3,7 +3,7 @@
 @theme {
 	--font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-	--color-acid: #f0fb29;
+	--color-brand: #006ed0;
 	--color-ink: #202020;
 	--color-paper: #f5f5f5;
 	--color-sky: #aee3fd;
@@ -48,15 +48,15 @@
 	}
 
 	.pill {
-		@apply inline-flex min-h-16 items-center justify-center rounded-full border border-ink px-10 py-4 text-center label transition-colors md:min-h-24;
+		@apply inline-flex min-h-12 items-center justify-center rounded-full border border-ink px-8 py-3 text-center label transition-colors md:min-h-14;
 	}
 
 	.pill-solid {
-		@apply bg-ink text-acid hover:bg-acid hover:text-ink;
+		@apply bg-ink text-white hover:bg-brand hover:text-white;
 	}
 
 	.pill-outline {
-		@apply bg-acid text-ink hover:bg-ink hover:text-acid;
+		@apply bg-white text-ink hover:bg-ink hover:text-white;
 	}
 
 	.heading {

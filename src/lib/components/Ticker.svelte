@@ -4,7 +4,7 @@
 	let paused = $state(false);
 </script>
 
-<div class={['flex items-center bg-acid py-8', { paused }]}>
+<div class={['flex items-center bg-brand py-8 text-white', { paused }]}>
 	<div class="flex-1 overflow-hidden">
 		<div class="track flex w-max">
 			<!-- The copies only exist to make the loop seamless -->
@@ -21,7 +21,7 @@
 									<path d={tool.path} />
 								</svg>
 							{:else}
-								<img src={tool.src} alt="" class="size-8 brightness-75 grayscale" />
+								<img src={tool.src} alt="" class="size-8 brightness-0 invert" />
 							{/if}
 							{tool.title}
 						</li>
@@ -32,7 +32,7 @@
 	</div>
 	<button
 		type="button"
-		class="toggle mx-3 size-10 shrink-0 cursor-pointer rounded-full border border-ink font-mono text-xs"
+		class="toggle mx-3 size-10 shrink-0 cursor-pointer rounded-full border border-current font-mono text-xs"
 		aria-label={paused ? 'Play ticker' : 'Pause ticker'}
 		onclick={() => (paused = !paused)}
 	>

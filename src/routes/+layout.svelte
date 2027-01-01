@@ -19,7 +19,7 @@
 
 <a
 	href="#main"
-	class="sr-only z-30 bg-ink px-4 py-2 text-acid focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+	class="sr-only z-30 bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
 >
 	Skip to content
 </a>

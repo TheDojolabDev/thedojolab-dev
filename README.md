@@ -12,8 +12,8 @@ provider to it. Longer prose lives in
 [`src/routes/+page.svelte`](./src/routes/+page.svelte) and
 [`src/lib/components/Hero.svelte`](./src/lib/components/Hero.svelte). The How we work and contact
 pages are in [`src/routes/how-we-work/+page.svelte`](./src/routes/how-we-work/+page.svelte) and
-[`src/routes/contact/+page.svelte`](./src/routes/contact/+page.svelte). The workflow steps are in
-`content.ts`. `siteUrl` there is the live address used for link previews (image: `static/og.png`).
+[`src/routes/contact/+page.svelte`](./src/routes/contact/+page.svelte). The workflow steps, cases and FAQ
+answers are in `content.ts`. `siteUrl` there is the live address used for link previews (image: `static/og.png`).
 
 ## Developing
 

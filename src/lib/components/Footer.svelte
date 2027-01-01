@@ -19,12 +19,12 @@
 	];
 </script>
 
-<footer class="bg-acid">
+<footer class="bg-brand text-white">
 	<div class="wrap pt-20 pb-10">
 		<div class="grid gap-12 md:grid-cols-3">
 			{#each columns as column (column.title)}
 				<div class="label">
-					<h2 class="border-b border-ink pb-5 label">
+					<h2 class="border-b border-white/60 pb-5 label">
 						/ {column.title}
 					</h2>
 					<ul class="mt-6 space-y-3">
@@ -36,7 +36,7 @@
 			{/each}
 		</div>
 
-		<div class="mt-16 flex flex-wrap justify-between gap-6 border-t border-ink pt-6">
+		<div class="mt-16 flex flex-wrap justify-between gap-6 border-t border-white/60 pt-6">
 			<address class="not-italic">
 				{company.legalName}<br />
 				{company.street}, {company.city}, {company.country}<br />

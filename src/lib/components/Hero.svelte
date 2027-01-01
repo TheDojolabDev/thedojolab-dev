@@ -19,30 +19,30 @@
 	});
 </script>
 
-<section class="bg-acid">
+<section class="bg-brand text-white">
 	<div class="wrap pt-8 pb-16 md:pt-16 md:pb-24">
 		<h1 class="max-w-3xl text-[2.5rem] leading-[1.15]">
 			We don't make websites. We modernize enterprise frontends.
 		</h1>
 		<p class="mt-8 max-w-3xl text-lg font-medium md:text-xl">
-			Focused on quality, fast delivery, UX, security, performance and accessibility, built to
-			industry standards.
+			Is your frontend slowing you down? We fix it, focusing on quality, fast delivery, UX,
+			security, performance and accessibility, built to industry standards.
 		</p>
 
 		<div class="mt-6 font-mono text-base md:text-xl">
 			<p class="sr-only">From a legacy frontend to an AI-ready frontend.</p>
 			<div aria-hidden="true" class="flex flex-col items-start gap-1">
-				<span class="bg-sky px-3 py-1">- frontend: legacy</span>
-				<span class="bg-sky px-3 py-1">{typed}<span class="cursor">█</span></span>
+				<span class="bg-sky px-3 py-1 text-ink">- frontend: legacy</span>
+				<span class="bg-sky px-3 py-1 text-ink">{typed}<span class="cursor">█</span></span>
 			</div>
 		</div>
 
-		<div class="mt-12 flex flex-col gap-4 sm:flex-row md:mt-20">
+		<div class="mt-8 flex flex-col gap-4 sm:flex-row md:mt-10">
 			<a href={contact.booking} class="pill pill-solid">Book a 30-min call</a>
 			<a href={contact.rfp} class="pill pill-outline">Submit your RFP</a>
 		</div>
 
-		<div class="mt-16 space-y-10 md:mt-24">
+		<div class="mt-10 space-y-8 md:mt-12">
 			{#each standards as group, index (group.label)}
 				<div>
 					<p id="standards-{index}" class="text-lg">{group.label}</p>

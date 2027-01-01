@@ -7,10 +7,11 @@
 		title: string;
 		href?: string;
 		action?: string;
+		secondary?: { href: string; action: string };
 		children?: Snippet;
 	}
 
-	let { label, title, href, action, children }: Props = $props();
+	let { label, title, href, action, secondary, children }: Props = $props();
 </script>
 
 <div class="flex justify-between border-b border-ink pb-4 label">
@@ -25,6 +26,11 @@
 		{/if}
 	</div>
 	{#if href && action}
-		<a {href} class="pill pill-outline shrink-0 self-start md:self-end">{action}</a>
+		<div class="flex shrink-0 flex-wrap gap-4 self-start md:self-end">
+			{#if secondary}
+				<a href={secondary.href} class="pill pill-outline">{secondary.action}</a>
+			{/if}
+			<a {href} class="pill pill-outline">{action}</a>
+		</div>
 	{/if}
 </div>

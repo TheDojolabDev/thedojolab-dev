@@ -77,14 +77,14 @@ test('header contact link opens the page with the form', async ({ page }) => {
 test('every page has its own link preview text', async ({ page }) => {
 	const titles = new Set<string>();
 
-	for (const path of ['/', '/how-we-work', '/contact', '/privacy']) {
+	for (const path of ['/', '/cases', '/how-we-work', '/contact', '/privacy']) {
 		await page.goto(path);
 		await expect(page.locator('meta[name="description"]')).toHaveCount(1);
 		await expect(page.locator('meta[property="og:description"]')).toHaveCount(1);
 		titles.add((await page.locator('meta[property="og:title"]').getAttribute('content'))!);
 	}
 
-	expect(titles.size).toBe(4);
+	expect(titles.size).toBe(5);
 });
 
 test('does not scroll horizontally on a small phone', async ({ page }) => {
