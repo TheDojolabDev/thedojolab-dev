@@ -11,7 +11,6 @@ export const en = {
 	rfp: 'Submit your RFP',
 	sendMessage: 'Send a message',
 	bookingSubject: '30-minute call',
-	rfpSubject: 'RFP submission',
 	country: 'Belgium',
 	nav: {
 		introduction: 'Introduction',
@@ -357,7 +356,8 @@ export const en = {
 	],
 	contactPage: {
 		title: 'Contact us',
-		text: 'Tell us about your project. If you prefer to talk, book a call. References are available on request.'
+		text: 'Tell us about your project. If you prefer to talk, book a call. References are available on request.',
+		email: 'Prefer your own email app? Write to'
 	},
 	form: {
 		name: 'Name',
@@ -365,12 +365,15 @@ export const en = {
 		company: 'Company (optional)',
 		message: 'Message',
 		consent: 'We use your details to answer your message.',
+		attachment: 'Your RFP or other file (optional)',
+		attachmentHint: 'PDF or Word, up to 4 MB. Email us larger files.',
+		attachmentInvalid: 'Choose a PDF or Word file of up to 4 MB, or email it to us.',
 		send: 'Send message',
 		sending: 'Sending…',
-		opened: 'Your email app should open with your message. Press send there.',
-		sent: 'Thanks, your message is on its way.',
-		failed: "That didn't send. Email us instead:",
-		subject: 'Enquiry from'
+		sentTitle: 'Message sent',
+		sent: 'Thanks for getting in touch. We will reply to:',
+		another: 'Send another message',
+		failed: 'Your message was not sent. It is still in the form, so try again or email us at'
 	},
 	privacy: {
 		title: 'Privacy notice',
@@ -387,7 +390,7 @@ export const en = {
 			},
 			recipients: {
 				title: 'Who receives it',
-				text: 'Our email, calendar and hosting providers, who process it for us. We use Google for email and calendar. Google may process data outside the European Economic Area, using safeguards such as the EU-US Data Privacy Framework and standard contractual clauses.'
+				text: 'Our email, calendar and hosting providers, who process it for us. We use Google for email and calendar, and Resend to deliver messages from the contact form. Google and Resend may process data outside the European Economic Area, using safeguards such as the EU-US Data Privacy Framework and standard contractual clauses.'
 			},
 			retention: {
 				title: 'How long we keep it',

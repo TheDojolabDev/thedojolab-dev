@@ -69,11 +69,7 @@ export const company = {
 	peppol: '0208:0802981044'
 };
 
-export const contact = {
-	email,
-	// URL of a form service (e.g. Formspree). While empty, the form opens the visitor's email app.
-	formEndpoint: ''
-};
+export const contact = { email };
 
 // Opens the visitor's email app with the subject filled in
 export const mailtoSubject = (subject: string) =>

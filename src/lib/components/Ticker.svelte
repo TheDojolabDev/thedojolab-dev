@@ -18,11 +18,11 @@
 					{#each tools as tool (tool.title)}
 						<li class="flex items-center gap-3 px-8 text-xl font-semibold whitespace-nowrap">
 							{#if tool.path}
-								<svg viewBox="0 0 24 24" class="size-8 fill-current" aria-hidden="true">
+								<svg viewBox="0 0 24 24" class="size-5 fill-current" aria-hidden="true">
 									<path d={tool.path} />
 								</svg>
 							{:else}
-								<img src={tool.src} alt="" class="size-8 brightness-0 invert" />
+								<img src={tool.src} alt="" class="size-5 brightness-0 invert" />
 							{/if}
 							{tool.title}
 						</li>

@@ -12,7 +12,6 @@ export const nl: Messages = {
 	rfp: 'Dien uw RFP in',
 	sendMessage: 'Stuur een bericht',
 	bookingSubject: 'Gesprek van 30 minuten',
-	rfpSubject: 'RFP indienen',
 	country: 'België',
 	nav: {
 		introduction: 'Introductie',
@@ -365,7 +364,8 @@ export const nl: Messages = {
 	],
 	contactPage: {
 		title: 'Contacteer ons',
-		text: 'Vertel ons over uw project. Praat u liever, plan dan een gesprek. Referenties zijn op aanvraag beschikbaar.'
+		text: 'Vertel ons over uw project. Praat u liever, plan dan een gesprek. Referenties zijn op aanvraag beschikbaar.',
+		email: 'Liever uw eigen e-mailprogramma? Mail naar'
 	},
 	form: {
 		name: 'Naam',
@@ -373,12 +373,16 @@ export const nl: Messages = {
 		company: 'Bedrijf (optioneel)',
 		message: 'Bericht',
 		consent: 'Wij gebruiken uw gegevens om uw bericht te beantwoorden.',
+		attachment: 'Uw RFP of ander bestand (optioneel)',
+		attachmentHint: 'PDF of Word, maximaal 4 MB. Mail ons grotere bestanden.',
+		attachmentInvalid: 'Kies een PDF- of Word-bestand van maximaal 4 MB, of mail het ons.',
 		send: 'Bericht versturen',
 		sending: 'Versturen…',
-		opened: 'Uw e-mailprogramma opent met uw bericht. Verstuur het daar.',
-		sent: 'Bedankt, uw bericht is onderweg.',
-		failed: 'Versturen is niet gelukt. Mail ons op:',
-		subject: 'Vraag van'
+		sentTitle: 'Bericht verzonden',
+		sent: 'Bedankt voor uw bericht. We antwoorden op:',
+		another: 'Nog een bericht sturen',
+		failed:
+			'Uw bericht is niet verzonden. Het staat nog in het formulier: probeer opnieuw of mail ons op'
 	},
 	privacy: {
 		title: 'Privacyverklaring',
@@ -395,7 +399,7 @@ export const nl: Messages = {
 			},
 			recipients: {
 				title: 'Wie ze ontvangt',
-				text: 'Onze e-mail-, agenda- en hostingproviders, die ze voor ons verwerken. We gebruiken Google voor e-mail en agenda. Google kan gegevens buiten de Europese Economische Ruimte verwerken, met waarborgen zoals het EU-VS-kader voor gegevensbescherming en modelcontractbepalingen.'
+				text: 'Onze e-mail-, agenda- en hostingproviders, die ze voor ons verwerken. We gebruiken Google voor e-mail en agenda, en Resend om berichten van het contactformulier te bezorgen. Google en Resend kunnen gegevens buiten de Europese Economische Ruimte verwerken, met waarborgen zoals het EU-VS-kader voor gegevensbescherming en modelcontractbepalingen.'
 			},
 			retention: {
 				title: 'Hoe lang we ze bewaren',

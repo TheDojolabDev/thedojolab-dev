@@ -139,3 +139,61 @@ test('translated pages fit a small phone', async ({ page }) => {
 		}
 	}
 });
+
+// The endpoint is faked, so these tests never send email
+test('the contact form confirms a sent message', async ({ page }) => {
+	await page.route('**/api/contact', (route) => route.fulfill({ status: 204 }));
+	await page.goto('/contact', { waitUntil: 'networkidle' });
+
+	await page.getByRole('textbox', { name: 'Name' }).fill('Ann');
+	await page.getByRole('textbox', { name: 'Email' }).fill('ann@acme.test');
+	await page.getByRole('textbox', { name: 'Message' }).fill('Hello');
+	await page.getByRole('button', { name: 'Send message' }).click();
+
+	await expect(page.getByRole('heading', { name: 'Message sent' })).toBeInViewport();
+	await expect(page.getByText('ann@acme.test')).toBeVisible();
+
+	await page.getByRole('button', { name: 'Send another message' }).click();
+	await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
+	await expect(page.getByRole('textbox', { name: 'Message' })).toHaveValue('');
+});
+
+test('the contact form keeps the message when sending fails', async ({ page }) => {
+	await page.route('**/api/contact', (route) => route.fulfill({ status: 502 }));
+	await page.goto('/contact', { waitUntil: 'networkidle' });
+
+	await page.getByRole('textbox', { name: 'Name' }).fill('Ann');
+	await page.getByRole('textbox', { name: 'Email' }).fill('ann@acme.test');
+	await page.getByRole('textbox', { name: 'Message' }).fill('Hello');
+	await page.getByRole('button', { name: 'Send message' }).click();
+
+	await expect(page.getByRole('alert')).toContainText('not sent');
+	await expect(page.getByRole('textbox', { name: 'Message' })).toHaveValue('Hello');
+});
+
+test('the RFP link opens the contact page, where the form refuses other files', async ({
+	page
+}) => {
+	await page.route('**/api/contact', (route) => route.fulfill({ status: 204 }));
+	await page.goto('/', { waitUntil: 'networkidle' });
+	await page.getByRole('main').getByRole('link', { name: 'Submit your RFP' }).first().click();
+
+	await expect(page).toHaveURL('/contact');
+	const file = page.getByLabel('Your RFP or other file');
+	await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+
+	await file.setInputFiles({
+		name: 'setup.exe',
+		mimeType: 'application/octet-stream',
+		buffer: Buffer.from('MZ')
+	});
+	await expect(page.getByText('Choose a PDF or Word file')).toBeVisible();
+	expect(await file.evaluate((input: HTMLInputElement) => input.checkValidity())).toBe(false);
+
+	await file.setInputFiles({
+		name: 'rfp.pdf',
+		mimeType: 'application/pdf',
+		buffer: Buffer.from('%PDF-1.7')
+	});
+	expect(await file.evaluate((input: HTMLInputElement) => input.checkValidity())).toBe(true);
+});

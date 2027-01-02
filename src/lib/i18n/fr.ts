@@ -12,7 +12,6 @@ export const fr: Messages = {
 	rfp: 'Envoyer votre appel d’offres',
 	sendMessage: 'Envoyer un message',
 	bookingSubject: 'Appel de 30 minutes',
-	rfpSubject: 'Envoi d’un appel d’offres',
 	country: 'Belgique',
 	nav: {
 		introduction: 'Introduction',
@@ -372,7 +371,8 @@ export const fr: Messages = {
 	],
 	contactPage: {
 		title: 'Contactez-nous',
-		text: 'Parlez-nous de votre projet. Si vous préférez en discuter, réservez un appel. Références disponibles sur demande.'
+		text: 'Parlez-nous de votre projet. Si vous préférez en discuter, réservez un appel. Références disponibles sur demande.',
+		email: 'Vous préférez votre propre messagerie ? Écrivez à'
 	},
 	form: {
 		name: 'Nom',
@@ -380,12 +380,17 @@ export const fr: Messages = {
 		company: 'Entreprise (facultatif)',
 		message: 'Message',
 		consent: 'Nous utilisons vos coordonnées pour répondre à votre message.',
+		attachment: 'Votre appel d’offres ou autre fichier (facultatif)',
+		attachmentHint: 'PDF ou Word, 4 Mo maximum. Envoyez-nous les fichiers plus lourds par e-mail.',
+		attachmentInvalid:
+			'Choisissez un fichier PDF ou Word de 4 Mo maximum, ou envoyez-le-nous par e-mail.',
 		send: 'Envoyer le message',
 		sending: 'Envoi…',
-		opened: 'Votre messagerie s’ouvre avec votre message. Envoyez-le depuis là.',
-		sent: 'Merci, votre message est en route.',
-		failed: 'L’envoi a échoué. Écrivez-nous à :',
-		subject: 'Demande de'
+		sentTitle: 'Message envoyé',
+		sent: 'Merci de nous avoir contactés. Nous répondrons à :',
+		another: 'Envoyer un autre message',
+		failed:
+			'Votre message n’a pas été envoyé. Il est toujours dans le formulaire : réessayez ou écrivez-nous à'
 	},
 	privacy: {
 		title: 'Politique de confidentialité',
@@ -402,7 +407,7 @@ export const fr: Messages = {
 			},
 			recipients: {
 				title: 'Qui les reçoit',
-				text: 'Nos fournisseurs de messagerie, d’agenda et d’hébergement, qui les traitent pour nous. Nous utilisons Google pour l’e-mail et l’agenda. Google peut traiter des données hors de l’Espace économique européen, avec des garanties telles que le cadre de protection des données UE-États-Unis et des clauses contractuelles types.'
+				text: 'Nos fournisseurs de messagerie, d’agenda et d’hébergement, qui les traitent pour nous. Nous utilisons Google pour l’e-mail et l’agenda, et Resend pour acheminer les messages du formulaire de contact. Google et Resend peuvent traiter des données hors de l’Espace économique européen, avec des garanties telles que le cadre de protection des données UE-États-Unis et des clauses contractuelles types.'
 			},
 			retention: {
 				title: 'Durée de conservation',

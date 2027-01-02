@@ -26,7 +26,7 @@
 			title: t.footer.getInTouch,
 			links: [
 				{ label: t.book, href: mailtoSubject(t.bookingSubject) },
-				{ label: t.rfp, href: mailtoSubject(t.rfpSubject) },
+				{ label: t.rfp, href: localize('/contact', locale) },
 				{ label: t.footer.privacy, href: localize('/privacy', locale) }
 			]
 		}
@@ -43,7 +43,9 @@
 					</h2>
 					<ul class="mt-6 space-y-3">
 						{#each column.links as link (link.label)}
-							<li><a href={link.href} class="underline-offset-8 hover:underline">{link.label}</a></li>
+							<li>
+								<a href={link.href} class="underline-offset-8 hover:underline">{link.label}</a>
+							</li>
 						{/each}
 					</ul>
 				</div>

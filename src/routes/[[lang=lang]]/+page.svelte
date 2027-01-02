@@ -95,7 +95,7 @@
 		<SectionHeader
 			label={t.nav.engagements}
 			title={t.engagementsSection.title}
-			href={mailtoSubject(t.rfpSubject)}
+			href={localize('/contact', locale)}
 			action={t.rfp}
 		>
 			<p>{t.engagementsSection.lead}</p>
@@ -210,7 +210,7 @@
 				</p>
 				<div class="mt-12 flex flex-col gap-4 sm:flex-row">
 					<a href={mailtoSubject(t.bookingSubject)} class="pill pill-light">{t.book}</a>
-					<a href={mailtoSubject(t.rfpSubject)} class="pill pill-ghost">{t.rfp}</a>
+					<a href={localize('/contact', locale)} class="pill pill-ghost">{t.rfp}</a>
 					<a
 						href={localize('/contact', locale)}
 						class="self-center px-4 py-3 label underline underline-offset-8 hover:decoration-2 focus-visible:outline-white"

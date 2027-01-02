@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { messages, toLocale } from '#lib/i18n/index.ts';
+	import { localize, messages, toLocale } from '#lib/i18n/index.ts';
 	/* eslint-disable svelte/no-navigation-without-resolve -- only mailto and external links */
 	import { onMount } from 'svelte';
 	import { mailtoSubject, standards } from '#lib/content.ts';
@@ -43,7 +43,7 @@
 
 		<div class="mt-8 flex flex-col gap-4 sm:flex-row md:mt-10">
 			<a href={mailtoSubject(t.bookingSubject)} class="pill pill-solid">{t.book}</a>
-			<a href={mailtoSubject(t.rfpSubject)} class="pill pill-outline">{t.rfp}</a>
+			<a href={localize('/contact', locale)} class="pill pill-outline">{t.rfp}</a>
 		</div>
 
 		<div class="mt-10 space-y-8 md:mt-12">
