@@ -4,7 +4,7 @@
 	/* eslint-disable svelte/no-navigation-without-resolve -- only mailto links */
 	import ContactForm from '#lib/components/ContactForm.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { contact, mailtoSubject } from '#lib/content.ts';
+	import { contact } from '#lib/content.ts';
 
 	const locale = $derived(toLocale(page.params.lang));
 	const t = $derived(messages[locale]);
@@ -24,7 +24,9 @@
 				<a href="mailto:{contact.email}" class="underline underline-offset-4">{contact.email}</a>
 			</p>
 			<div class="mt-12 flex flex-col gap-4 sm:flex-row">
-				<a href={mailtoSubject(t.bookingSubject)} class="pill pill-solid">{t.book}</a>
+				<a href={contact.booking} target="_blank" rel="noopener" class="pill pill-solid">
+					{t.book}
+				</a>
 			</div>
 		</div>
 		<ContactForm />

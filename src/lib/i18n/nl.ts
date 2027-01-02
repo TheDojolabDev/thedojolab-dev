@@ -11,7 +11,6 @@ export const nl: Messages = {
 	book: 'Plan een gesprek van 30 min',
 	rfp: 'Dien uw RFP in',
 	sendMessage: 'Stuur een bericht',
-	bookingSubject: 'Gesprek van 30 minuten',
 	country: 'België',
 	nav: {
 		introduction: 'Introductie',

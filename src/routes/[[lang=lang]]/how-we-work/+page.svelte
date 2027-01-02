@@ -4,7 +4,7 @@
 	/* eslint-disable svelte/no-navigation-without-resolve -- only mailto and root-path links */
 	import SectionHeader from '#lib/components/SectionHeader.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { mailtoSubject, workflow } from '#lib/content.ts';
+	import { workflow, contact } from '#lib/content.ts';
 
 	const locale = $derived(toLocale(page.params.lang));
 	const t = $derived(messages[locale]);
@@ -94,7 +94,9 @@
 		<div class="wrap py-20 md:py-28">
 			<h2 class="max-w-3xl text-[2.5rem] leading-[1.15]">{t.how.ctaTitle}</h2>
 			<div class="mt-12 flex flex-col gap-4 sm:flex-row">
-				<a href={mailtoSubject(t.bookingSubject)} class="pill pill-light">{t.book}</a>
+				<a href={contact.booking} target="_blank" rel="noopener" class="pill pill-light">
+					{t.book}
+				</a>
 				<a href={localize('/contact', locale)} class="pill pill-ghost">{t.sendMessage}</a>
 			</div>
 		</div>

@@ -11,7 +11,6 @@ export const fr: Messages = {
 	book: 'Réserver un appel de 30 min',
 	rfp: 'Envoyer votre appel d’offres',
 	sendMessage: 'Envoyer un message',
-	bookingSubject: 'Appel de 30 minutes',
 	country: 'Belgique',
 	nav: {
 		introduction: 'Introduction',

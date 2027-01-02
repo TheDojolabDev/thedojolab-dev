@@ -56,7 +56,6 @@ import {
 } from 'simple-icons';
 import playwrightLogo from '#lib/assets/playwright.svg';
 
-// TODO: replace the booking link with a real scheduling page before going live.
 const email = 'hello@dojolab.dev';
 
 export const company = {
@@ -69,11 +68,11 @@ export const company = {
 	peppol: '0208:0802981044'
 };
 
-export const contact = { email };
-
-// Opens the visitor's email app with the subject filled in
-export const mailtoSubject = (subject: string) =>
-	`mailto:${email}?subject=${encodeURIComponent(subject)}`;
+export const contact = {
+	email,
+	// Google Workspace appointment schedule
+	booking: 'https://calendar.app.google/YcTDNeqA52p4zxME9'
+};
 
 // Live address without a trailing slash; link previews use it
 export const siteUrl: string = 'https://dojolab.dev';

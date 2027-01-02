@@ -5,7 +5,7 @@ Company one-pager built with SvelteKit and Tailwind CSS.
 ## Editing content
 
 Lists, engagements, company details, contact links and the founder photo path live in
-[`src/lib/content.ts`](./src/lib/content.ts). Before going live, set a real booking link there and have
+[`src/lib/content.ts`](./src/lib/content.ts). Before going live, have
 [`src/routes/privacy/+page.svelte`](./src/routes/privacy/+page.svelte) checked, adding any new
 provider to it. Longer prose lives in
 [`src/routes/+page.svelte`](./src/routes/+page.svelte) and

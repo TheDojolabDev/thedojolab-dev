@@ -8,12 +8,12 @@
 	import Ticker from '#lib/components/Ticker.svelte';
 	import {
 		engagements,
-		mailtoSubject,
 		founderPhoto,
 		maintenance,
 		pillars,
 		sectors,
-		topics
+		topics,
+		contact
 	} from '#lib/content.ts';
 
 	const locale = $derived(toLocale(page.params.lang));
@@ -209,7 +209,9 @@
 					{t.cta.text}
 				</p>
 				<div class="mt-12 flex flex-col gap-4 sm:flex-row">
-					<a href={mailtoSubject(t.bookingSubject)} class="pill pill-light">{t.book}</a>
+					<a href={contact.booking} target="_blank" rel="noopener" class="pill pill-light">
+						{t.book}
+					</a>
 					<a href={localize('/contact', locale)} class="pill pill-ghost">{t.rfp}</a>
 					<a
 						href={localize('/contact', locale)}

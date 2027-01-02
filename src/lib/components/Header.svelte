@@ -5,7 +5,7 @@
 	import { page } from '$app/state';
 	import LanguageSwitcher from '#lib/components/LanguageSwitcher.svelte';
 	import Logo from '#lib/components/Logo.svelte';
-	import { mailtoSubject, navigation } from '#lib/content.ts';
+	import { navigation, contact } from '#lib/content.ts';
 
 	const locale = $derived(toLocale(page.params.lang));
 	const t = $derived(messages[locale]);
@@ -99,6 +99,8 @@
 				{/each}
 			</ul>
 		</nav>
-		<a href={mailtoSubject(t.bookingSubject)} class="pill pill-solid self-start">{t.book}</a>
+		<a href={contact.booking} target="_blank" rel="noopener" class="pill pill-solid self-start">
+			{t.book}
+		</a>
 	</div>
 </dialog>

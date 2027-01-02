@@ -3,7 +3,7 @@
 	import { messages, toLocale } from '#lib/i18n/index.ts';
 	/* eslint-disable svelte/no-navigation-without-resolve -- only mailto and root-path links */
 	import Seo from '#lib/components/Seo.svelte';
-	import { cases, mailtoSubject } from '#lib/content.ts';
+	import { cases, contact } from '#lib/content.ts';
 
 	const locale = $derived(toLocale(page.params.lang));
 	const t = $derived(messages[locale]);
@@ -29,6 +29,8 @@
 			{/each}
 		</div>
 
-		<a href={mailtoSubject(t.bookingSubject)} class="pill pill-solid mt-14">{t.book}</a>
+		<a href={contact.booking} target="_blank" rel="noopener" class="pill pill-solid mt-14">
+			{t.book}
+		</a>
 	</div>
 </main>

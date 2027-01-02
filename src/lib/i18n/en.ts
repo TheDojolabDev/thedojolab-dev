@@ -10,7 +10,6 @@ export const en = {
 	book: 'Book a 30-min call',
 	rfp: 'Submit your RFP',
 	sendMessage: 'Send a message',
-	bookingSubject: '30-minute call',
 	country: 'Belgium',
 	nav: {
 		introduction: 'Introduction',
