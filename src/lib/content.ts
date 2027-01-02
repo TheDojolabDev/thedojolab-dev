@@ -57,7 +57,7 @@ import {
 } from 'simple-icons';
 import playwrightLogo from '#lib/assets/playwright.svg';
 
-const email = 'hello@dojolab.dev';
+const email = 'dojolab.dev@gmail.com';
 
 export const company = {
 	name: 'The Dojolab',
