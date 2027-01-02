@@ -191,7 +191,8 @@ export const en = {
 		automotive: 'Automotive',
 		finance: 'Finance',
 		insurance: 'Insurance',
-		healthcare: 'Healthcare'
+		healthcare: 'Healthcare',
+		ecology: 'Ecology'
 	},
 	founder: {
 		title: 'About Vuong Ha',

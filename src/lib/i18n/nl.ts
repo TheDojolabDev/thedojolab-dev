@@ -197,7 +197,8 @@ export const nl: Messages = {
 		automotive: 'Automotive',
 		finance: 'Financiën',
 		insurance: 'Verzekeringen',
-		healthcare: 'Gezondheidszorg'
+		healthcare: 'Gezondheidszorg',
+		ecology: 'Ecologie'
 	},
 	founder: {
 		title: 'Over Vuong Ha',

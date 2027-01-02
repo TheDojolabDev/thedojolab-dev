@@ -201,7 +201,8 @@ export const fr: Messages = {
 		automotive: 'Automobile',
 		finance: 'Finance',
 		insurance: 'Assurance',
-		healthcare: 'Santé'
+		healthcare: 'Santé',
+		ecology: 'Écologie'
 	},
 	founder: {
 		title: 'À propos de Vuong Ha',

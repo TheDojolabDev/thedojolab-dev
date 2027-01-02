@@ -16,6 +16,7 @@ import FlaskConical from '@lucide/svelte/icons/flask-conical';
 import Gauge from '@lucide/svelte/icons/gauge';
 import Hammer from '@lucide/svelte/icons/hammer';
 import HeartPulse from '@lucide/svelte/icons/heart-pulse';
+import Leaf from '@lucide/svelte/icons/leaf';
 import KeyRound from '@lucide/svelte/icons/key-round';
 import Landmark from '@lucide/svelte/icons/landmark';
 import ListChecks from '@lucide/svelte/icons/list-checks';
@@ -204,7 +205,8 @@ export const sectors = [
 	{ key: 'automotive', icon: Car },
 	{ key: 'finance', icon: Banknote },
 	{ key: 'insurance', icon: Umbrella },
-	{ key: 'healthcare', icon: HeartPulse }
+	{ key: 'healthcare', icon: HeartPulse },
+	{ key: 'ecology', icon: Leaf }
 ] as const;
 
 // Order of the cases on /cases
