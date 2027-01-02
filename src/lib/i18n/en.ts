@@ -354,6 +354,11 @@ export const en = {
 		},
 		{ question: 'Which languages do you work in?', answer: 'Dutch, English and French.' }
 	],
+	errorPage: {
+		notFound: { title: 'Page not found', text: 'This page does not exist or has moved.' },
+		other: { title: 'Something went wrong', text: 'Please try again in a moment.' },
+		home: 'Back to the home page'
+	},
 	contactPage: {
 		title: 'Contact us',
 		text: 'Tell us about your project. If you prefer to talk, book a call. References are available on request.',
@@ -390,7 +395,7 @@ export const en = {
 			},
 			recipients: {
 				title: 'Who receives it',
-				text: 'Our email, calendar and hosting providers, who process it for us. We use Google for email and calendar, and Resend to deliver messages from the contact form. Google and Resend may process data outside the European Economic Area, using safeguards such as the EU-US Data Privacy Framework and standard contractual clauses.'
+				text: 'Our email, calendar and hosting providers, who process it for us. We use Google for email and calendar, Resend to deliver messages from the contact form and Vercel to host this website. All three may process data outside the European Economic Area, including in the United States, using safeguards such as the EU-US Data Privacy Framework and standard contractual clauses.'
 			},
 			retention: {
 				title: 'How long we keep it',

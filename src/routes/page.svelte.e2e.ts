@@ -197,3 +197,25 @@ test('the RFP link opens the contact page, where the form refuses other files', 
 	});
 	expect(await file.evaluate((input: HTMLInputElement) => input.checkValidity())).toBe(true);
 });
+
+test('an unknown address shows the error page in the right language', async ({ page }) => {
+	for (const [path, title] of [
+		['/nope', 'Page not found'],
+		['/nl/nope/deeper', 'Pagina niet gevonden'],
+		['/fr/nope', 'Page introuvable']
+	]) {
+		const response = await page.goto(path);
+		expect(response?.status(), path).toBe(404);
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+		await expect(page.getByRole('banner')).toBeVisible();
+	}
+});
+
+test('the sitemap and canonical address agree', async ({ page, request }) => {
+	const sitemap = await (await request.get('/sitemap.xml')).text();
+	expect(sitemap.match(/<loc>/g)).toHaveLength(15);
+
+	await page.goto('/nl/cases');
+	const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+	expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+});

@@ -369,6 +369,11 @@ export const fr: Messages = {
 			answer: 'Néerlandais, anglais et français.'
 		}
 	],
+	errorPage: {
+		notFound: { title: 'Page introuvable', text: 'Cette page n’existe pas ou a été déplacée.' },
+		other: { title: 'Une erreur s’est produite', text: 'Veuillez réessayer dans un instant.' },
+		home: 'Retour à l’accueil'
+	},
 	contactPage: {
 		title: 'Contactez-nous',
 		text: 'Parlez-nous de votre projet. Si vous préférez en discuter, réservez un appel. Références disponibles sur demande.',
@@ -407,7 +412,7 @@ export const fr: Messages = {
 			},
 			recipients: {
 				title: 'Qui les reçoit',
-				text: 'Nos fournisseurs de messagerie, d’agenda et d’hébergement, qui les traitent pour nous. Nous utilisons Google pour l’e-mail et l’agenda, et Resend pour acheminer les messages du formulaire de contact. Google et Resend peuvent traiter des données hors de l’Espace économique européen, avec des garanties telles que le cadre de protection des données UE-États-Unis et des clauses contractuelles types.'
+				text: 'Nos fournisseurs de messagerie, d’agenda et d’hébergement, qui les traitent pour nous. Nous utilisons Google pour l’e-mail et l’agenda, Resend pour acheminer les messages du formulaire de contact et Vercel pour héberger ce site. Tous trois peuvent traiter des données hors de l’Espace économique européen, y compris aux États-Unis, avec des garanties telles que le cadre de protection des données UE-États-Unis et des clauses contractuelles types.'
 			},
 			retention: {
 				title: 'Durée de conservation',

@@ -362,6 +362,11 @@ export const nl: Messages = {
 		},
 		{ question: 'In welke talen werkt u?', answer: 'Nederlands, Engels en Frans.' }
 	],
+	errorPage: {
+		notFound: { title: 'Pagina niet gevonden', text: 'Deze pagina bestaat niet of is verplaatst.' },
+		other: { title: 'Er ging iets mis', text: 'Probeer het straks opnieuw.' },
+		home: 'Terug naar de startpagina'
+	},
 	contactPage: {
 		title: 'Contacteer ons',
 		text: 'Vertel ons over uw project. Praat u liever, plan dan een gesprek. Referenties zijn op aanvraag beschikbaar.',
@@ -399,7 +404,7 @@ export const nl: Messages = {
 			},
 			recipients: {
 				title: 'Wie ze ontvangt',
-				text: 'Onze e-mail-, agenda- en hostingproviders, die ze voor ons verwerken. We gebruiken Google voor e-mail en agenda, en Resend om berichten van het contactformulier te bezorgen. Google en Resend kunnen gegevens buiten de Europese Economische Ruimte verwerken, met waarborgen zoals het EU-VS-kader voor gegevensbescherming en modelcontractbepalingen.'
+				text: 'Onze e-mail-, agenda- en hostingproviders, die ze voor ons verwerken. We gebruiken Google voor e-mail en agenda, Resend om berichten van het contactformulier te bezorgen en Vercel om deze website te hosten. Alle drie kunnen gegevens buiten de Europese Economische Ruimte verwerken, ook in de Verenigde Staten, met waarborgen zoals het EU-VS-kader voor gegevensbescherming en modelcontractbepalingen.'
 			},
 			retention: {
 				title: 'Hoe lang we ze bewaren',

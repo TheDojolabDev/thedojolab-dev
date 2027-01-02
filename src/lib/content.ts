@@ -75,7 +75,7 @@ export const contact = {
 	booking: 'https://calendar.app.google/YcTDNeqA52p4zxME9'
 };
 
-// Live address without a trailing slash; link previews use it
+// Live address without a trailing slash; search engines and link previews use it
 export const siteUrl: string = 'https://dojolab.dev';
 
 // Put the photo in static/ and set its path here, e.g. '/vuong.jpg'
